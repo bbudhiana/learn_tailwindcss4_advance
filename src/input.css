@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Lobster&display=swap');
+@import "tailwindcss";
+
+@theme {
+  
+  /* Default breakpoints can be overridden or extended */
+  --breakpoint-sm: 40rem;   /* 640px */
+  --breakpoint-md: 48rem;   /* 768px */
+  --breakpoint-lg: 64rem;   /* 1024px */
+  --breakpoint-xl: 80rem;   /* 1280px */
+
+  /* Add a new custom breakpoint */
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 120rem; /* 1920px */
+
+  --font-jost: 'Jost', sans-serif;
+  --font-lobster: 'Lobster', sans-serif;
+
+   /* 1. Daftarkan animasi kustom Anda menggunakan prefix --animate-* */
+  --animate-movingY: move 3s linear infinite;
+  --animate-rotating: rotate 15s linear infinite;
+  --animate-scaling-up: scaleup 3s linear infinite; /* Gunakan kebab-case */
+
+  /* 2. Tulis keyframes menggunakan @keyframes CSS murni seperti biasa */
+  @keyframes move {
+    50% {
+      transform: translateY(-1rem);
+    }
+  }
+
+  @keyframes rotate {
+    0% {  transform: rotate(0deg); }
+    100% {  transform: rotate(360deg); }
+  }
+
+  @keyframes scaleup {
+    0%, 100% { transform: scale(0.8); }
+    50% { transform: scale(1.2); }
+  }
+}
+
+@utility  container {
+  margin-inline: auto; /* Menggantikan fungsi center: true (mx-auto) */
+  padding-inline: 12px; /* Menggantikan fungsi padding: '12px' (px-[12px]) */
+
+  /* Pengaturan khusus saat layar mencapai ukuran 'md' (768px) */
+  @media (width >= 48rem) {
+    padding-inline: 32px;       /* Padding kiri-kanan berubah jadi 32px */
+    /* max-width: 720px; */     /* Opsional: Jika ingin mengunci lebar maksimal tertentu di md */
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-green-950); /* Warna latar belakang default */
+    color: var(--color-white); /* Warna teks default */
+    font-family: var(--font-jost);
+    letter-spacing: var(--tracking-wider);
+  }
+
+  section {
+    padding-block: calc(var(--spacing) * 20);
+
+    @media (width >= 48rem) {
+      padding-block: calc(var(--spacing) * 28);
+    }
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+    font-weight: var(--font-weight-bold);
+
+    @media (width >= 48rem) {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+
+    @media (width >= 80rem) {
+      font-size: var(--text-5xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
+    }
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+
+    @media (width >= 30rem) {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+
+    @media (width >= 48rem) {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
+    }
+
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+
+    @media (width >= 20rem) {
+      font-size: var(--text-2xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+
+    @media (width >= 30rem) {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
+    }
+
+  }
+}
+
+@layer components {
+
+  .active {
+    color: var(--color-yellow-500);
+  }
+
+  .nav-link {
+    font-size: var(--text-lg);
+    line-height: var(--leading-7); /* Otomatis berpasangan dengan text-lg */
+    font-weight: var(--font-bold);
+    transition-duration: var(--duration-300);
+    
+    /* Disarankan menggunakan transisi bawaan Tailwind v4 agar properti CSS-nya lengkap */
+    transition-property: var(--transition-property-all); 
+    transition-timing-function: var(--transition-timing-function-in-out);
+  }
+
+  .nav-link:hover {
+    color: var(--color-yellow-500);
+  }
+
+  .title {
+    font-family: var(--font-lobster);
+    color: var(--color-yellow-500);
+
+  }
+
+  /* Satukan semua properti dasar dan efek hover milik .btn */
+  .btn {
+    border: 1px solid var(--color-yellow-500);
+    background-color: var(--color-yellow-500);
+    border-radius: 0.375rem;
+    padding-inline: 1.25rem;
+    padding-block: 0.5rem;
+    font-weight: 700;
+    transition-duration: 300ms;
+    transition-property: all;
+    transition-timing-function: ease-in-out;
+  }
+
+  .btn:hover {
+    opacity: 0.9;
+  }
+
+  /* .btn_outline cukup menimpa/mengubah properti yang berbeda saja */
+  .btn_outline {
+    background-color: transparent;
+  }
+
+  .btn_outline:hover {
+    background-color: var(--color-yellow-500);
+  }
+
+  .popular__card {
+    /* Menargetkan img di dalam .popular__card pada kondisi normal */
+    img {
+      /* Kita pertahankan sumbu X tetap di tengah (-50%), 
+         dan berikan durasi transisi murni v4 */
+      transform: translateX(-50%);
+      transition-property: transform, top;
+      transition-duration: var(--duration-500);
+      transition-timing-function: var(--transition-timing-function-in-out);
+    }
+
+    /* Efek Gerak Saat Card Di-Hover */
+    &:hover img {
+      /* Mengubah posisi top menjadi lebih naik ke atas (-top-8) */
+      top: calc(var(--spacing-8) * -1);
+    }
+
+  }
+
+}
+
+.swiper {
+  --swiper-pagination-color: var(--color-green-500);
+  --swiper-pagination-bullet-size: 12px;
+  --swiper-pagination-bullet-horizontal-gap: 4px;
+}
+
+.swiper-pagination {
+    margin-top: 20px; /* Jarak antara slider dan paging */
+    position: relative; /* Pastikan posisinya relatif agar tidak menimpa gambar */
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
